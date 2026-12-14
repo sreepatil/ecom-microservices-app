@@ -7,11 +7,15 @@ spring:
   #==============================
 
   datasource:
-    url : ${NEON_DB_URL}
-#    url: jdbc:postgresql://localhost:5432/productdb?options=-c%20TimeZone=Asia/Kolkata
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
-    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/productdb?options=-c%20TimeZone=Asia/Kolkata
+    username: root
+    password: root
+
+#    POSTGRES CLOUD CONFIGURATION - Using NEON
+#    url : ${NEON_DB_URL}
+#    username: ${DB_USERNAME}
+#    password: ${DB_PASSWORD}
+#    driver-class-name: org.postgresql.Driver
 
   #==============================
   # JPA CONFIGURATION
