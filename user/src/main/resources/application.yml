@@ -7,7 +7,7 @@ spring:
 #==============================
 
   mongodb:
-    uri: mongodb+srv://patilshubham7337_db_user:ptZC4YBiSyYjEGoV@user-data.xu4idgi.mongodb.net/
+    uri: mongodb+srv://${MONGO_USERNAME}:${MONGO_PASSWORD}@user-data.xu4idgi.mongodb.net/userdb?retryWrites=true&w=majority&authSource=admin
     database : userdb
 
 # == PLSQL
