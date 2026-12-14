@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: order-service
+
+  #==============================
+  #DATABASE CONFIGURATION
+  #==============================
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderdb?options=-c%20TimeZone=Asia/Kolkata
+    username: root
+    password: root
+
+  #==============================
+  # JPA CONFIGURATION
+  #==============================
+
+  jpa:
+    database: POSTGRESQL
+    database-platform: org.hibernate.dialect.PostgreSQLDialect  #--> it create query's as per db
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  jackson:
+    time-zone: Asia/Kolkata
+
+#==============================
+#SERVER PORT CONFIGURATION
+#==============================
+
+server:
+  port: 8083
