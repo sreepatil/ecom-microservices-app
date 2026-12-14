@@ -7,7 +7,8 @@ spring:
 #==============================
 
   mongodb:
-    uri: mongodb://localhost:27017/userdb
+    uri: mongodb+srv://patilshubham7337_db_user:ptZC4YBiSyYjEGoV@user-data.xu4idgi.mongodb.net/
+    database : userdb
 
 # == PLSQL
 #   datasource:
