@@ -7,15 +7,19 @@ spring:
 #==============================
 
   mongodb:
-    uri: mongodb+srv://${MONGO_USERNAME}:${MONGO_PASSWORD}@user-data.xu4idgi.mongodb.net/userdb?retryWrites=true&w=majority&authSource=admin
-    database : userdb
+    uri: mongodb://localhost:27017/users
 
-# == PLSQL
+# ==>   Mongo DB ATLAS configuration.
+#    uri: mongodb+srv://${MONGO_USERNAME}:${MONGO_PASSWORD}@user-data.xu4idgi.mongodb.net/userdb?retryWrites=true&w=majority&authSource=admin
+#    database : userdb
+
+# ==> PLSQL DB CONFIGURATION
 #   datasource:
 #     url: jdbc:postgresql://localhost:5432/userdb?options=-c%20TimeZone=Asia/Kolkata
 #     username: root
 #     password: root
 
+# ==> H2 DB CONFIGURATION
 #   h2:
 #     console:
 #       enabled: true
@@ -33,8 +37,8 @@ spring:
 #       ddl-auto: update
 #     show-sql: true
 
-  jackson:
-    time-zone: Asia/Kolkata
+#  jackson:
+#    time-zone: Asia/Kolkata
 
 #==============================
 #SERVER PORT CONFIGURATION
