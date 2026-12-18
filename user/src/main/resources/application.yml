@@ -2,47 +2,5 @@ spring:
   application:
     name: user-service
 
-#==============================
-#DATABASE CONFIGURATION
-#==============================
-
-  mongodb:
-    uri: mongodb://localhost:27017/users
-
-# ==>   Mongo DB ATLAS configuration.
-#    uri: mongodb+srv://${MONGO_USERNAME}:${MONGO_PASSWORD}@user-data.xu4idgi.mongodb.net/userdb?retryWrites=true&w=majority&authSource=admin
-#    database : userdb
-
-# ==> PLSQL DB CONFIGURATION
-#   datasource:
-#     url: jdbc:postgresql://localhost:5432/userdb?options=-c%20TimeZone=Asia/Kolkata
-#     username: root
-#     password: root
-
-# ==> H2 DB CONFIGURATION
-#   h2:
-#     console:
-#       enabled: true
-#   datasource:
-#     url: jdbc:h2:mem:test
-
-#==============================
-# JPA CONFIGURATION
-#==============================
-
-#   jpa:
-#     database: POSTGRESQL
-#     database-platform: org.hibernate.dialect.PostgreSQLDialect  #--> it create query's as per db
-#     hibernate:
-#       ddl-auto: update
-#     show-sql: true
-
-#  jackson:
-#    time-zone: Asia/Kolkata
-
-#==============================
-#SERVER PORT CONFIGURATION
-#==============================
-
-server:
-  port: 8082
+  config:
+    import: optional:configserver:http://localhost:8888
