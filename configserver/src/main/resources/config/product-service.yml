@@ -1,5 +1,5 @@
 #==============================
-#DATABASE CONFIGURATION
+# DATABASE CONFIGURATION
 #==============================
 spring:
   datasource:
@@ -28,8 +28,26 @@ spring:
     time-zone: Asia/Kolkata
 
 #==============================
-#SERVER PORT CONFIGURATION
+# RABBITMQ FOR S.C BUS CONFIGURATION
+#==============================
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+#==============================
+# SERVER PORT CONFIGURATION
 #==============================
 
 server:
   port: 8081
+
+#==============================
+# ACTUATOR CONFIGURATION
+#==============================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

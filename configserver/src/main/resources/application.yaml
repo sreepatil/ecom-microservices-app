@@ -2,14 +2,43 @@ spring:
   application:
     name: configserver
 
+# ==========================================
+# PROFILE CONFIGURATION
+# ==========================================
   profiles:
     active: native
 
+# ==========================================
+# SPRING CLOUD CONFIG SERVER
+# ==========================================
   cloud:
     config:
       server:
         native:
-          search-locations: classpath:/config
+          search-locations: file:///E:\Spring Boot Practice\Emabark X\Microservices\configserver\src\main\resources\config
+#          --> # file: Loads config files from an external filesystem directory.
+#          search-locations: classpath:/config    --> # classpath: Loads config files packaged inside the application.
 
+#======================================
+# RABBITMQ FOR S.C BUS CONFIGURATION
+#======================================
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+#==============================
+# SERVER PORT CONFIGURATION
+#==============================
 server:
   port: 8888
+
+#==============================
+# ACTUATOR CONFIGURATION
+#==============================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

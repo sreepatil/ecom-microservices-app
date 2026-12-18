@@ -1,4 +1,9 @@
 services:
+
+# ==========================================
+# POSTGRESQL DATABASE
+# Relational database used by microservices.
+# ==========================================
   postgres:
     container_name: postgres_container
     image: postgres:17
@@ -12,9 +17,13 @@ services:
     ports:
       - "5432:5432"
     networks:
-      - postgres
+      - backend
     restart: unless-stopped
 
+# ==========================================
+# PGADMIN - DATABASE MANAGEMENT UI
+# Web-based interface to manage PostgresSQL.
+# ==========================================
   pgadmin:
     container_name: pgadmin_container
     image: dpage/pgadmin4:latest
@@ -27,13 +36,42 @@ services:
     ports:
       - "5050:80"
     networks:
-      - postgres
+      - backend
     restart: unless-stopped
 
+# ==========================================
+# RABBITMQ - MESSAGE BROKER
+# Used for asynchronous communication between
+# microservices and Spring Cloud Bus events.
+# ==========================================
+  rabbitmq:
+    container_name: rabbitmq_container
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - backend
+    restart: unless-stopped
+
+# ==========================================
+# DOCKER NETWORK
+# Allows containers to communicate with each other.
+# ==========================================
 networks:
-  postgres:
+  backend:
     driver: bridge
 
+# ==========================================
+# PERSISTENT VOLUMES
+# Stores data outside the container lifecycle.
+# ==========================================
 volumes:
   postgres:
   pgadmin:
+  rabbitmq:

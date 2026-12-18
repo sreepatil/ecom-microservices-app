@@ -1,5 +1,5 @@
 #==============================
-#DATABASE CONFIGURATION
+# DATABASE CONFIGURATION
 #==============================
 spring:
   mongodb:
@@ -36,9 +36,27 @@ spring:
 #  jackson:
 #    time-zone: Asia/Kolkata
 
+#=====================================
+# RABBITMQ FOR S.C BUS CONFIGURATION
+#=====================================
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
 #==============================
-#SERVER PORT CONFIGURATION
+# SERVER PORT CONFIGURATION
 #==============================
 
 server:
   port: 8082
+
+#==============================
+# ACTUATOR CONFIGURATION
+#==============================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
