@@ -1,5 +1,6 @@
 package com.ecom.consumer.httpinterface;
 
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
@@ -40,12 +41,33 @@ public class HttpInterfaceConfig {
 //    }
 
 
-    @Bean
-    public ProviderHttpInterface restTemplateHttpInterface(){
+//    @Bean
+//    public ProviderHttpInterface restTemplateHttpInterface(){
+//
+//        RestTemplate restTemplate = new RestTemplate();
+//        restTemplate.setUriTemplateHandler(new DefaultUriBuilderFactory("http://localhost:8081"));
+//        RestTemplateAdapter adapter = RestTemplateAdapter.create(restTemplate);
+//
+//        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
+//
+//        ProviderHttpInterface service = factory.createClient(ProviderHttpInterface.class);
+//
+//        return service;
+//    }
 
-        RestTemplate restTemplate = new RestTemplate();
-        restTemplate.setUriTemplateHandler(new DefaultUriBuilderFactory("http://localhost:8081"));
-        RestTemplateAdapter adapter = RestTemplateAdapter.create(restTemplate);
+    //  Communication by using service name
+
+    @Bean
+    @LoadBalanced
+    public RestTemplate restTemplate1(){
+        return new RestTemplate();
+    }
+
+    @Bean
+    public ProviderHttpInterface restTemplateHttpInterface(RestTemplate restTemplate1){
+
+        restTemplate1.setUriTemplateHandler(new DefaultUriBuilderFactory("http://producer"));
+        RestTemplateAdapter adapter = RestTemplateAdapter.create(restTemplate1);
 
         HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
 
