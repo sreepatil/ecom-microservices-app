@@ -1,8 +1,8 @@
 package com.ecommerce.order.services;
 
 
-import com.ecommerce.order.dtos.OrderItemsDTO;
-import com.ecommerce.order.dtos.OrderResponse;
+import com.ecommerce.order.dtos.request.OrderItemsDTO;
+import com.ecommerce.order.dtos.response.OrderResponse;
 import com.ecommerce.order.enums.OrderStatus;
 import com.ecommerce.order.models.CartItem;
 import com.ecommerce.order.models.Order;

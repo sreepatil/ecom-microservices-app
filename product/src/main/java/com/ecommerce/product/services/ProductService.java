@@ -41,7 +41,7 @@ public class ProductService {
     }
 
     public Optional<ProductResponse> fetchSingleProduct(Long id) {
-        return productRepository.findById(id)
+        return productRepository.findByIdAndActiveTrue(id)
                 .map(this::mapToProductResponse);
     }
 

@@ -1,6 +1,6 @@
 package com.ecommerce.order.controllers;
 
-import com.ecommerce.order.dtos.CartItemRequest;
+import com.ecommerce.order.dtos.request.CartItemRequest;
 import com.ecommerce.order.models.CartItem;
 import com.ecommerce.order.services.CartService;
 import lombok.RequiredArgsConstructor;

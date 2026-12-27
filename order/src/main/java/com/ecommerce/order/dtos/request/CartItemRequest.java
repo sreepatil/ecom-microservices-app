@@ -1,4 +1,4 @@
-package com.ecommerce.order.dtos;
+package com.ecommerce.order.dtos.request;
 
 import lombok.Data;
 

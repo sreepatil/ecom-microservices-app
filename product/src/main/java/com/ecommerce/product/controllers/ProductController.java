@@ -12,7 +12,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api")
-public class ProductController {
+public class    ProductController {
 
     private final ProductService productService;
 
